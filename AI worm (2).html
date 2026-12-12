@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>AI worm</title>
+<meta name="claude:search" content="AI worm เป็นแอปแชทเอไอธีมสีเทา มีโลโก้หนอนสีเขียว แสดงผลลัพธ์โค้ดจริง เก่งเขียนโค้ด มีเมนูด้านข้าง ประวัติแชท อาร์ติแฟกต์ โปรเจกต์ ปลั๊กอิน ส่งรูปได้ ตั้งอารมณ์เอไอได้ มีแพ็กเกจฟรีและ Worm AI5.5 หน้าตาคล้ายแอปแชทผู้ช่วยเอไอ">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f1f1f0;--sf:#fff;--tx:#262626;--mt:#777;--bd:#dcdcda;--ac:#262626;--acx:#fff;--cd:#1f1f1f;--cdt:#e4e4e4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161616;--sf:#262626;--tx:#ececec;--mt:#9a9a9a;--bd:#333;--ac:#f2f2f2;--acx:#161616;--cd:#0e0e0e}}
+:root[data-theme="dark"]{--bg:#161616;--sf:#262626;--tx:#ececec;--mt:#9a9a9a;--bd:#333;--ac:#f2f2f2;--acx:#161616;--cd:#0e0e0e}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Noto Sans Thai",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+svg{display:block}
+header{display:flex;align-items:center;padding:10px 14px}
+.ib{border:0;background:none;color:var(--tx);padding:8px;border-radius:10px;cursor:pointer}
+.ib.on{background:var(--sf)}
+.pill{margin:0 auto;font-size:12px;color:var(--mt);border:1px solid var(--bd);padding:2px 10px;border-radius:99px}
+main{flex:1;overflow-y:auto;padding:4px 16px 16px;max-width:760px;width:100%;margin:0 auto}
+.v{display:none}.v.on{display:block}
+#hero{text-align:center;margin-top:22vh}#hero p{font-size:22px;margin:16px 0 0}
+.hr{display:flex;align-items:center;justify-content:center;gap:14px;text-align:left;color:var(--mt);font-size:15px;line-height:1.4}
+.cw{background:var(--cd);border-radius:14px;margin:8px 0;overflow:hidden;border:1px solid var(--bd);color:#e4e4e4}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;font-size:12px;color:#aaa}
+.tb{display:flex;gap:6px;align-items:center}.tb button{border:0;background:none;color:#aaa;font:inherit;padding:3px 10px;border-radius:8px;cursor:pointer}.tb button.on{background:#333;color:#fff}.tb a{color:#aaa;margin-left:6px}
+.fr{width:100%;height:340px;border:0;background:#fff;display:block}
+.cw pre{margin:0;border-radius:0;max-height:420px}
+.msg{margin:10px 0;white-space:pre-wrap;word-break:break-word}
+.me{background:var(--sf);padding:9px 14px;border-radius:18px;max-width:88%;margin-left:auto;width:fit-content}
+.msg img{max-width:160px;border-radius:10px;display:block;margin-bottom:6px}
+pre{background:var(--cd);color:var(--cdt);padding:12px;border-radius:12px;overflow-x:auto;font:13px/1.45 ui-monospace,Menlo,monospace;margin:6px 0;white-space:pre}
+.cb{display:flex;justify-content:space-between;font-size:12px;color:var(--mt)}
+.bar{padding:6px 12px 12px;max-width:760px;width:100%;margin:0 auto}
+.in{display:flex;align-items:center;gap:6px;background:var(--sf);border:1px solid var(--bd);border-radius:28px;padding:6px}
+.in textarea{flex:1;resize:none;max-height:120px;border:0;outline:0;background:none;color:var(--tx);font:inherit;padding:8px 4px}
+.rb{width:40px;height:40px;border-radius:50%;border:0;background:var(--bg);color:var(--tx);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.rb.go{background:var(--ac);color:var(--acx)}
+#prev{max-height:54px;border-radius:8px;margin:0 0 6px 8px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:10px 0}
+input,select,textarea.f{width:100%;border:1px solid var(--bd);border-radius:12px;padding:9px;font:inherit;background:var(--bg);color:var(--tx);margin:4px 0}
+.b{border:0;background:var(--ac);color:var(--acx);border-radius:12px;padding:9px 16px;font:inherit;cursor:pointer}
+.g{background:none;border:1px solid var(--bd);color:var(--tx);border-radius:12px;padding:7px 12px;font:inherit;cursor:pointer}
+h3{margin:2px 0 8px;font-weight:600}.mt{color:var(--mt);font-size:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.hid{display:none}
+#sc{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:none}
+#dr{position:fixed;top:0;bottom:0;left:0;width:min(82vw,320px);background:var(--bg);border-right:1px solid var(--bd);z-index:21;transform:translateX(-102%);transition:transform .2s;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 14px) 10px calc(env(safe-area-inset-bottom,0px) + 10px)}
+#dr.open{transform:none}body.o #sc{display:block}
+.brand{display:flex;align-items:center;gap:8px;padding:4px 8px 12px;font-weight:600;font-size:18px}
+.it{display:block;width:100%;text-align:left;border:0;background:none;color:var(--tx);font:inherit;padding:10px;border-radius:10px;cursor:pointer}
+.it.on,.it:hover{background:var(--sf)}
+.lb{color:var(--mt);font-size:13px;padding:14px 10px 4px}
+#hl{flex:1;overflow-y:auto}
+.h{display:flex;align-items:center}.h .it{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.h .x{color:var(--mt);padding:6px 10px}
+</style>
+</head>
+<body>
+<header>
+<button class="ib" id="mn" aria-label="เมนู"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M4 9h18M4 17h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<span class="pill" id="plan"></span>
+<button class="ib" id="gh" aria-label="แชทชั่วคราว"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 22V12a8 8 0 0116 0v10l-3-2-2.5 2-2.5-2-2.5 2-2.5-2z"/><circle cx="10.5" cy="12" r="1.2" fill="currentColor"/><circle cx="15.5" cy="12" r="1.2" fill="currentColor"/></svg></button>
+</header>
+<div id="sc"></div>
+<aside id="dr">
+<div class="brand"><svg width="30" height="30" viewBox="0 0 64 64"><use href="#wm"/></svg>AI worm</div>
+<button class="it" data-a="new">แชทใหม่</button>
+<div id="nav"></div>
+<div class="lb">ประวัติแชท</div>
+<div id="hl"></div>
+</aside>
+<svg width="0" height="0" style="position:absolute"><symbol id="wm" viewBox="0 0 64 64"><path d="M8 46c8-14 14 8 22-6s12 6 20-10" fill="none" stroke="#2fb34a" stroke-width="12" stroke-linecap="round"/><circle cx="50" cy="30" r="9" fill="#38d058"/><circle cx="53" cy="27" r="2.4" fill="#fff"/><circle cx="53.6" cy="27" r="1.1" fill="#12301a"/><path d="M48 18l-3-6M54 18l3-6" stroke="#1d8a36" stroke-width="2.4" stroke-linecap="round"/></symbol></svg>
+<main>
+<section class="v on" id="v-chat"><div id="log"></div></section>
+<section class="v" id="v-art"><div class="card"><h3>อาร์ติแฟกต์</h3><p class="mt">โค้ดทั้งหมดที่เอไอเขียนจะรวมอยู่ที่นี่ ไฟล์ HTML ดูตัวอย่างได้</p></div><div id="alist"></div></section>
+<section class="v" id="v-mood"><div class="card"><h3>อารมณ์ของเอไอ</h3><select id="ms"></select><textarea class="f" id="mc" rows="4" placeholder="หรือเขียนนิสัยเอไอเอง"></textarea><button class="b" id="mb">บันทึก</button></div></section>
+<section class="v" id="v-pay"><div class="card"><h3>Worm AI5.5</h3><p style="font-size:28px;margin:6px 0 14px">99 บาท / เดือน</p><button class="b" id="buy">ซื้อแพ็กเกจ</button><p class="mt" id="bs"></p><div class="row hid" id="ot"><button class="g" id="demo">ทดสอบเปิดโปร</button><button class="g" id="free">ปิดโปร</button></div></div></section>
+</main>
+<div class="bar" id="bar"><img id="prev" class="hid" alt="">
+<div class="in"><label class="rb" aria-label="แนบรูป"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 4v14M4 11h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="file" id="img" accept="image/*" class="hid"></label>
+<textarea id="in" rows="1" placeholder="พิมพ์ข้อความ"></textarea>
+<button class="rb go" id="go" aria-label="ส่ง"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17V5M5 11l6-6 6 6"/></svg></button></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const K='aiworm1';let S={chats:[],cur:null,plan:'free',day:'',used:0,mood:'อบอุ่น สุภาพ ตรงไปตรงมา ซื่อสัตย์ ใส่ใจผู้ใช้ ตอบกระชับ ไม่พูดเยิ่นเย้อ ถ้าไม่แน่ใจจะบอกตรง ๆ',projects:[],plugs:{git:false,docs:false,db:false},custom:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+let T=false,tmp={id:'t',title:'ชั่วคราว',m:[]},cur='chat';
+const TABS=[['chat','แชท'],['art','อาร์ติแฟกต์'],['mood','อารมณ์'],['pay','แพ็กเกจ']];
+const MOODS={'แบบ Claude':'อบอุ่น สุภาพ ตรงไปตรงมา ซื่อสัตย์ ใส่ใจผู้ใช้ ตอบกระชับ ไม่พูดเยิ่นเย้อ ถ้าไม่แน่ใจจะบอกตรง ๆ','มืออาชีพ':'ผู้ช่วยเขียนโค้ดมือโปร ตอบตรง ละเอียด','เพื่อนซี้':'พูดเป็นกันเอง ตลกนิด ๆ แต่โค้ดต้องแม่น','ครูใจดี':'อธิบายทีละขั้น ให้กำลังใจ','สั้นกระชับ':'ตอบสั้น โค้ดล้วน ไม่อธิบายเยอะ'};
+const LIM=10;
+$('nav').innerHTML=TABS.map(t=>`<button class="it" data-t="${t[0]}">${t[1]}</button>`).join('');
+const dr=(o)=>{$('dr').classList.toggle('open',o);document.body.classList.toggle('o',o)};
+$('mn').onclick=()=>dr(true);$('sc').onclick=()=>dr(false);
+function show(t){cur=t;dr(false);document.querySelectorAll('.v').forEach(e=>e.classList.toggle('on',e.id==='v-'+t));document.querySelectorAll('#nav .it').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('bar').style.display=t==='chat'?'block':'none';if(t==='art')arts();}
+$('dr').onclick=e=>{const b=e.target.closest('.it');if(!b)return;if(b.dataset.a==='new'){T=false;$('gh').classList.remove('on');newChat();show('chat')}else if(b.dataset.t)show(b.dataset.t);else if(b.dataset.c){T=false;$('gh').classList.remove('on');S.cur=b.dataset.c;save();render();show('chat')}};
+$('gh').onclick=()=>{T=!T;$('gh').classList.toggle('on',T);if(T)tmp.m=[];render();show('chat')};
+const today=()=>new Date().toISOString().slice(0,10);
+function planUI(){$('plan').textContent=S.plan==='pro'?'Worm AI5.5':'ฟรี';const b=$('buy');if(b)b.textContent=S.plan==='pro'?'แพ็กเกจกำลังใช้งาน':'ซื้อแพ็กเกจ'}
+const chat=()=>T?tmp:S.chats.find(c=>c.id===S.cur);
+function newChat(){const c={id:Date.now()+'',title:'แชทใหม่',m:[]};S.chats.unshift(c);S.cur=c.id;save();hist();render();}
+function hist(){const H=$('hl');H.innerHTML='';S.chats.forEach(c=>{const d=document.createElement('div');d.className='h';const b=document.createElement('button');b.className='it';b.dataset.c=c.id;b.textContent=c.title;const x=document.createElement('button');x.className='ib x';x.textContent='ลบ';x.onclick=()=>{S.chats=S.chats.filter(k=>k.id!==c.id);if(S.cur===c.id)S.cur=S.chats[0]?.id||null;if(!S.cur)newChat();save();hist();render()};d.append(b,x);H.append(d)})}
+function greet(){const h=new Date().getHours();return h<5?'ดึกแล้ว ยังไม่นอนเหรอ':h<11?'เช้านี้เป็นยังไงบ้าง':h<16?'ตอนบ่ายเป็นยังไงบ้าง':h<20?'ตอนเย็นเป็นยังไงบ้าง':'คืนนี้เป็นยังไงบ้าง'}
+function mkCode(el,lang,code,live){const L=(lang||'').toLowerCase(),run=!live&&(L==='html'||L==='svg');const w=document.createElement('div');w.className='cw';const hd=document.createElement('div');hd.className='ch';const nm=document.createElement('span');nm.textContent=lang||'code';const tb=document.createElement('span');tb.className='tb';hd.append(nm,tb);const pre=document.createElement('pre');pre.textContent=code;const cp=document.createElement('a');cp.href='#';cp.textContent='คัดลอก';cp.onclick=ev=>{ev.preventDefault();navigator.clipboard?.writeText(code).catch(()=>{});cp.textContent='คัดลอกแล้ว'};let fr=null;
+if(run){fr=document.createElement('iframe');fr.sandbox='allow-scripts';fr.className='fr';fr.srcdoc=L==='svg'?'<body style="margin:0;display:flex;justify-content:center;background:#fff">'+code:code;const bs=['ผลลัพธ์','โค้ด'].map((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{fr.style.display=i?'none':'block';pre.style.display=i?'block':'none';bs.forEach((x,j)=>x.classList.toggle('on',j===i))};return b});tb.append(...bs);pre.style.display='none';bs[0].classList.add('on')}
+tb.append(cp);w.append(hd);if(fr)w.append(fr);w.append(pre);el.append(w)}
+function fmt(el,text,live){text.split('```').forEach((s,i)=>{if(i%2){const nl=s.indexOf('\n');mkCode(el,s.slice(0,nl).trim(),s.slice(nl+1).replace(/\n$/,''),live)}else if(s)el.append(document.createTextNode(s))});}
+function render(){const c=chat();const L=$('log');L.innerHTML='';const ms=c?c.m:[];if(!ms.length){L.innerHTML='<div id="hero"><div class="hr"><svg width="76" height="76" viewBox="0 0 64 64"><use href="#wm"/></svg><span>วิเคราะห์โค้ด<br>วางโค้ดของคุณลงไปได้ทุกโค้ด</span></div><p></p></div>';L.querySelector('p').textContent=T?'แชทชั่วคราว ไม่บันทึกประวัติ':greet();return}ms.forEach(m=>{const d=document.createElement('div');d.className='msg '+(m.r==='u'?'me':'ai');if(m.img){const i=document.createElement('img');i.src=m.img;d.append(i)}fmt(d,m.t,m.live);L.append(d)});document.querySelector('main').scrollTop=1e9;}
+let pimg=null;
+$('img').onchange=e=>{const f=e.target.files[0];if(!f)return;pimg=f;const r=new FileReader();r.onload=()=>{$('prev').src=r.result;$('prev').classList.remove('hid')};r.readAsDataURL(f);};
+async function send(txt){
+ txt=txt||$('in').value.trim();if(!txt&&!pimg)return;
+ if(S.day!==today()){S.day=today();S.used=0}
+ if(S.plan!=='pro'&&S.used>=LIM){show('pay');alert('ครบโควตาฟรีวันนี้แล้ว');return}
+ show('chat');let c=chat();if(!c){newChat();c=chat()}
+ const thumb=pimg?$('prev').src:null;
+ c.m.push({r:'u',t:txt||'(ส่งรูป)',img:thumb});if(c.m.length===1&&!T)c.title=txt.slice(0,28)||'รูปภาพ';
+ const file=pimg;pimg=null;$('prev').classList.add('hid');$('img').value='';$('in').value='';S.used++;save();hist();
+ const ai={r:'a',t:'กำลังคิด...',live:true};c.m.push(ai);render();
+ const sys='คุณคือ "AI worm" ผู้ช่วยเขียนโค้ดเชิงลึก ตอบเป็นภาษาของผู้ใช้ เขียนโค้ดครบ สะอาด สวยงาม ใส่ในบล็อก ```ภาษา เช่น ```html หรือ ```svg เพื่อให้แสดงผลลัพธ์ได้ทันที ห้ามใช้อีโมจิ ปฏิเสธเรื่องที่อันตราย ผิดกฎหมาย หรือทำร้ายผู้อื่น\n\nบุคลิก: '+S.mood+'\n'+(S.plan==='pro'?'โหมดโปร: วิเคราะห์ลึกหลายขั้นก่อนตอบ ทำงานซับซ้อนได้ครบ เขียนโค้ดยาวและสมบูรณ์ ถ้าผู้ใช้ขอภาพ ให้วาดเป็น SVG หรือ HTML canvas ที่ละเอียดสมจริง ใช้ gradient แสงเงา filter และรายละเอียดหลายชั้น\n':'');
+ const h2=c.m.slice(0,-2).slice(-12).map(m=>({role:m.r==='u'?'user':'assistant',content:m.t}));
+ h2.push({role:'user',content:txt||'อธิบายรูปนี้'});
+ if(h2[0].role!=='user')h2.unshift({role:'user',content:'...'});
+ h2[0]={role:'user',content:'[คำสั่งระบบ]\n'+sys+'\n[บทสนทนา]\n'+h2[0].content};
+ try{
+  const sm=await claude.use('sample');if(!sm)throw{message:'ฟีเจอร์เอไอไม่พร้อมในมุมมองนี้'};
+  const o={cache:false,modelTier:S.plan==='pro'?'complex':'default',onText:({text})=>{ai.t=text;render()}};
+  if(file&&(await sm.limits()).images)o.images=[file];
+  const r=await sm(h2,o);ai.t=r.text;
+ }catch(e){ai.t='ผิดพลาด: '+(e.message||e.code||e)}
+ ai.live=false;save();render();
+}
+$('go').onclick=()=>send();
+$('in').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&innerWidth>700){e.preventDefault();send()}};
+function arts(){const A=$('alist');A.innerHTML='';let n=0;S.chats.forEach(c=>c.m.filter(m=>m.r==='a').forEach(m=>{m.t.split('```').forEach((s,i)=>{if(i%2){const nl=s.indexOf('\n');n++;const d=document.createElement('div');d.className='card';const h=document.createElement('b');h.textContent='#'+n+' · '+c.title;d.append(h);mkCode(d,s.slice(0,nl).trim(),s.slice(nl+1).replace(/\n$/,''),false);A.append(d)}})}));if(!n)A.innerHTML='<p class="mt">ยังไม่มีโค้ด ลองสั่งเอไอในแชทดู</p>'}
+$('ms').innerHTML=Object.keys(MOODS).map(k=>`<option>${k}</option>`).join('');$('ms').onchange=()=>{$('mc').value=MOODS[$('ms').value]};$('mc').value=S.mood;
+$('mb').onclick=()=>{S.mood=$('mc').value.trim()||MOODS['แบบ Claude'];save();alert('บันทึกแล้ว')};
+const PAY_URL='';
+$('buy').onclick=()=>{if(S.plan==='pro')return;if(PAY_URL)window.open(PAY_URL,'_blank');else $('bs').textContent='ระบบชำระเงินยังไม่เปิดใช้งาน'};
+(async()=>{try{const u=await claude.use('user');if(u&&await u.isOwner())$('ot').classList.remove('hid')}catch(e){}})();
+$('demo').onclick=()=>{S.plan='pro';save();planUI()};$('free').onclick=()=>{S.plan='free';save();planUI()};
+planUI();if(!S.cur||!S.chats.find(c=>c.id===S.cur)){S.chats.length?S.cur=S.chats[0].id:newChat()}
+const cc=S.chats.find(c=>c.id===S.cur);if(cc&&cc.m.length){newChat()}
+hist();render();show('chat');
+</script>
+</body>
+</html>
