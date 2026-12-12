@@ -78,6 +78,7 @@ h3{margin:2px 0 8px;font-weight:600}.mt{color:var(--mt);font-size:14px}.row{disp
 <textarea id="in" rows="1" placeholder="พิมพ์ข้อความ"></textarea>
 <button class="rb go" id="go" aria-label="ส่ง"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17V5M5 11l6-6 6 6"/></svg></button></div></div>
 <script>
+const WORKER='https://aiworm.pphu51228.workers.dev';
 const $=id=>document.getElementById(id);
 const K='aiworm1';let S={chats:[],cur:null,plan:'free',day:'',used:0,mood:'อบอุ่น สุภาพ ตรงไปตรงมา ซื่อสัตย์ ใส่ใจผู้ใช้ ตอบกระชับ ไม่พูดเยิ่นเย้อ ถ้าไม่แน่ใจจะบอกตรง ๆ',projects:[],plugs:{git:false,docs:false,db:false},custom:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
@@ -105,6 +106,7 @@ function fmt(el,text,live){text.split('```').forEach((s,i)=>{if(i%2){const nl=s.
 function render(){const c=chat();const L=$('log');L.innerHTML='';const ms=c?c.m:[];if(!ms.length){L.innerHTML='<div id="hero"><div class="hr"><svg width="76" height="76" viewBox="0 0 64 64"><use href="#wm"/></svg><span>วิเคราะห์โค้ด<br>วางโค้ดของคุณลงไปได้ทุกโค้ด</span></div><p></p></div>';L.querySelector('p').textContent=T?'แชทชั่วคราว ไม่บันทึกประวัติ':greet();return}ms.forEach(m=>{const d=document.createElement('div');d.className='msg '+(m.r==='u'?'me':'ai');if(m.img){const i=document.createElement('img');i.src=m.img;d.append(i)}fmt(d,m.t,m.live);L.append(d)});document.querySelector('main').scrollTop=1e9;}
 let pimg=null;
 $('img').onchange=e=>{const f=e.target.files[0];if(!f)return;pimg=f;const r=new FileReader();r.onload=()=>{$('prev').src=r.result;$('prev').classList.remove('hid')};r.readAsDataURL(f);};
+function shrink(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const s=Math.min(1,1024/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.width*s));cv.height=Math.max(1,Math.round(im.height*s));cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);ok({mime:'image/jpeg',data:cv.toDataURL('image/jpeg',.8).split(',')[1]})};im.onerror=()=>no({message:'อ่านรูปไม่ได้'});im.src=u})}
 async function send(txt){
  txt=txt||$('in').value.trim();if(!txt&&!pimg)return;
  if(S.day!==today()){S.day=today();S.used=0}
@@ -118,13 +120,14 @@ async function send(txt){
  const h2=c.m.slice(0,-2).slice(-12).map(m=>({role:m.r==='u'?'user':'assistant',content:m.t}));
  h2.push({role:'user',content:txt||'อธิบายรูปนี้'});
  if(h2[0].role!=='user')h2.unshift({role:'user',content:'...'});
- h2[0]={role:'user',content:'[คำสั่งระบบ]\n'+sys+'\n[บทสนทนา]\n'+h2[0].content};
  try{
-  const sm=await claude.use('sample');if(!sm)throw{message:'ฟีเจอร์เอไอไม่พร้อมในมุมมองนี้'};
-  const o={cache:false,modelTier:S.plan==='pro'?'complex':'default',onText:({text})=>{ai.t=text;render()}};
-  if(file&&(await sm.limits()).images)o.images=[file];
-  const r=await sm(h2,o);ai.t=r.text;
- }catch(e){ai.t='ผิดพลาด: '+(e.message||e.code||e)}
+  const body={system:sys,messages:h2};
+  if(file)body.image=await shrink(file);
+  const res=await fetch(WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  let j={};try{j=await res.json()}catch(e){}
+  if(!res.ok)throw{message:j.error||('เซิร์ฟเวอร์ตอบ '+res.status)};
+  ai.t=j.text||'(ไม่มีคำตอบ)';
+ }catch(e){ai.t='ผิดพลาด: '+(e.message||e);S.used=Math.max(0,S.used-1)}
  ai.live=false;save();render();
 }
 $('go').onclick=()=>send();
@@ -134,11 +137,11 @@ $('ms').innerHTML=Object.keys(MOODS).map(k=>`<option>${k}</option>`).join('');$(
 $('mb').onclick=()=>{S.mood=$('mc').value.trim()||MOODS['แบบ Claude'];save();alert('บันทึกแล้ว')};
 const PAY_URL='';
 $('buy').onclick=()=>{if(S.plan==='pro')return;if(PAY_URL)window.open(PAY_URL,'_blank');else $('bs').textContent='ระบบชำระเงินยังไม่เปิดใช้งาน'};
-(async()=>{try{const u=await claude.use('user');if(u&&await u.isOwner())$('ot').classList.remove('hid')}catch(e){}})();
 $('demo').onclick=()=>{S.plan='pro';save();planUI()};$('free').onclick=()=>{S.plan='free';save();planUI()};
 planUI();if(!S.cur||!S.chats.find(c=>c.id===S.cur)){S.chats.length?S.cur=S.chats[0].id:newChat()}
 const cc=S.chats.find(c=>c.id===S.cur);if(cc&&cc.m.length){newChat()}
 hist();render();show('chat');
 </script>
 </body>
-</html>
+ </html>
+
